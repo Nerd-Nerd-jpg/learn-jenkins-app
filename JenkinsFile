@@ -2,24 +2,24 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
-            agent {
-                docker {
-                    image 'node:18-alpine'
-                    reuseNode true
-                }
-            }
-            steps {
-                sh '''
-                    node --version
-                    npm --version
-                    ls -la
-                    npm ci #alternate to npm install...MUST be invoked at the start (npm reasons)
-                    npm run build
-                    ls -la
-                '''
-            }
-        }
+//         stage('Build') {
+//             agent {
+//                 docker {
+//                     image 'node:18-alpine'
+//                     reuseNode true
+//                 }
+//             }
+//             steps {
+//                 sh '''
+//                     node --version
+//                     npm --version
+//                     ls -la
+//                     npm ci #alternate to npm install...MUST be invoked at the start (npm reasons)
+//                     npm run build
+//                     ls -la
+//                 '''
+//             }
+//         }
 
         stage('Test') {
             agent {
