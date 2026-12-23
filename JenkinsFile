@@ -45,10 +45,18 @@ pipeline {
             }
             steps {
                 sh '''
+                    #the global approach, has issues
                     #npm install -g serve
+
                     npm install serve
+
+                    #the global approach, has issues
                     #serve -s build
-                    node_modules/.bin/serve -s build #the local approach
+
+                    #the local approach; it resolves the " need global rights, give root access" issue
+                    #node_modules/.bin/serve -s build
+                    node_modules/.bin/serve -s build &
+                    sleep 10
                     npx playwright test
                 '''
             }
