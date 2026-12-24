@@ -116,12 +116,12 @@ pipeline {
                     node_modules/.bin/netlify --version
                     echo "Deploying to staging. Site ID: $NETLIFY_SITE_ID"
                     node_modules/.bin/netlify status
-                    node_modules/.bin/netlify deploy --dir=build --prod
+                    node_modules/.bin/netlify deploy --dir=build
                 '''
             }
         }
 
-           stage('Deployment Prod') {
+        stage('Deployment Prod') {
                     agent {
                         docker {
                             image 'node:24-alpine'
