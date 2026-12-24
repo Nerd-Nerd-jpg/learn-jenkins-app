@@ -4,7 +4,7 @@ pipeline {
     environment {
         //Thus far, seems to be defined by Netlify itself. How the heck do we get the docs for these requirements
         NETLIFY_SITE_ID = 'd43e901c-2c57-44a0-8ec2-07fb33e45394'
-        NETLIFY_AUTH_TOKEN = credentials('netlify-token')
+        NETLIFY_AUTH_TOKEN = credentials('netlify-token') //credentials however, I believe is a jenkins function
     }
 
     stages {
@@ -116,7 +116,7 @@ pipeline {
                     node_modules/.bin/netlify --version
                     echo "Deploying to production. Site ID: $NETLIFY_SITE_ID"
                     node_modules/.bin/netlify status
-                    node_modules/.bin/netlify deploy --dir=build --prod
+                    node_modules/.bin/netlify deploy --dir=build --prod --no-build
                 '''
             }
         }
