@@ -123,7 +123,7 @@ pipeline {
 
         stage('Approval') {
             steps {
-                timeout(time: 1, unit: 'MINUTES') 1
+                timeout(time: 1, unit: 'MINUTES') {
                     input message: 'Ready to deploy?', ok: 'Verified. Proceed.'
                 ｝
             }
