@@ -14,7 +14,13 @@ pipeline {
                      node --version
                      npm --version
                      ls -la
-                     npm ci #alternate to npm install...MUST be invoked at the start (npm reasons)
+                 '''
+                 //npm ci: alternate to npm install...MUST be invoked at the start (npm reasons)
+                 //retry: a dropped connection fails npm ci; the cache in the workspace keeps finished downloads
+                 retry(3) {
+                     sh 'npm ci --cache .npm --prefer-offline'
+                 }
+                 sh '''
                      npm run build
                      ls -la
                  '''
