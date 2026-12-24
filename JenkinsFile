@@ -179,34 +179,25 @@ pipeline {
         stage('Deployment Prod') {
             agent {
                 docker {
-                    image 'node:24-alpine'
-                    reuseNode true
-                }
-            }
-            steps {
-                sh '''
-                    node_modules/.bin/netlify --version
-                    echo "Deploying to production. Site ID: $NETLIFY_SITE_ID"
-                    node_modules/.bin/netlify status
-                    node_modules/.bin/netlify deploy --dir=build --prod --no-build
-                '''
-            }
-        }
-
-        stage('Prod E2E Test') {
-            agent {
-                docker {
                     image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
                     reuseNode true
                 }
             }
 
-            environment {
+           environment {
                 CI_ENVIRONMENT_URL = 'https://lustrous-conkies-08a983.netlify.app'
             }
 
             steps {
                 sh '''
+                    node_modules/.bin/netlify --version
+                    npm --version
+                    node --version
+                    echo "Deploying to production. Site ID: $NETLIFY_SITE_ID"
+
+                    node_modules/.bin/netlify status
+                    node_modules/.bin/netlify deploy --dir=build --prod --no-build
+
                     npx playwright test --reporter=html
                 '''
             }
