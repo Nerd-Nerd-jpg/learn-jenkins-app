@@ -59,7 +59,7 @@ pipeline {
                 stage('E2E Test') {
                     agent {
                         docker {
-                            image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+                            image 'mcr.microsoft.com/playwright:v1.66.0-noble'
                             reuseNode true
                         }
                     }
@@ -134,7 +134,7 @@ pipeline {
         stage('Staging E2E Test') {
             agent {
                 docker {
-                    image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+                    image 'mcr.microsoft.com/playwright:v1.66.0-noble'
                     reuseNode true
                 }
             }
@@ -179,7 +179,7 @@ pipeline {
         stage('Deployment Prod') {
             agent {
                 docker {
-                    image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+                    image 'mcr.microsoft.com/playwright:v1.66.0-noble'
                     reuseNode true
                 }
             }
