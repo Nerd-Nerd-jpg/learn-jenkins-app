@@ -1,0 +1,9 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build Docker image') {
+            sh 'docker build -t my-playwright .'
+        }
+    }
+}
