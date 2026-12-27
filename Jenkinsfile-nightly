@@ -3,7 +3,9 @@ pipeline {
 
     stages {
         stage('Build Docker image') {
-            sh 'docker build -t my-playwright .'
+            steps {
+                sh 'docker build -t my-playwright .'
+            }
         }
     }
 }
